@@ -1,0 +1,18 @@
+generator client {
+  provider      = "prisma-client-js"
+  engineType    = "library"
+  binaryTargets = ["native", "windows"]
+  output = env("PRISMA_CLIENT_OUTPUT")
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// TODO add your model here
+model Test {
+  id           Int             @id @default(autoincrement())
+  name         String
+  comments     String
+}
